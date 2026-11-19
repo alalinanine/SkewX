@@ -116,7 +116,7 @@ workflow SKEWX {
     }
 
     ch_single_bams = ch_single_bams.map { meta, bams, bais ->
-        tuple(meta, bams[0], bais[0])
+        tuple(meta + [sample: meta.sample[0]], bams[0], bais[0])
     }
 
     SAMTOOLS_MERGE(ch_multiple_bams)

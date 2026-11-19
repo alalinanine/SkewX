@@ -4,7 +4,7 @@ process INFER_KARYOTYPE {
 
     publishDir "${params.outdir}/karyotype", mode: "copy"
 
-    container "/mnt/Genomics/Lab/HEAL/X_chr/Rafin/SkewX/containers/skewx-python.sif"
+    container "${projectDir}/containers/skewx-python.sif"
 
     input:
     tuple val(meta), path(bed_gz), path(bed_gz_csi), path(summary_txt)
