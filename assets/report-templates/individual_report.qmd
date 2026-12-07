@@ -230,6 +230,9 @@ for (tissue in all_tissues){
         mutate(p = successes/trials)
     result <- optimise(f = log_likelihood, interval = c(0,0.5), x = skew$successes, n = skew$trials)
     mle_ratio <- result$minimum
+    if (!is.finite(result$objective)) {
+        mle_ratio <- sum(skew$successes) / sum(skew$trials)
+    }
     skews <- bind_rows(skews, data.frame(patient = patient, tissue = tissue, mle_ratio = mle_ratio))
 }
 write_tsv(skews, paste0(patient, "_skew_ratios.tsv"))
